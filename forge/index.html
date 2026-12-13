@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark light">
+<title>PyForge</title>
+<meta name="description" content="Learn Python by building real things: games, tools, data projects and more.">
+<meta name="theme-color" content="#15111f">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+#gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:#15111f;color:#f3eefc;font-family:"IBM Plex Sans",system-ui,sans-serif;padding:24px}
+#gate .box{width:100%;max-width:320px;text-align:center}
+#gate h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px;margin:0 0 4px}
+#gate p{color:#b6a9d0;font-size:14px;margin:0 0 22px}
+#gate input{width:100%;box-sizing:border-box;padding:13px 15px;border-radius:12px;border:1px solid #3a2f55;
+  background:#1f1830;color:#f3eefc;font-size:16px;outline:none}
+#gate input:focus{border-color:#8b6cff}
+#gate button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;cursor:pointer;
+  background:#8b6cff;color:#fff;font-size:16px;font-weight:600}
+#gate .err{color:#ff8b9a;font-size:13px;min-height:18px;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app"><div class="boot"><div class="boot-spark"></div></div></div>
+
+<div id="gate">
+  <div class="box">
+    <h1>PyForge</h1>
+    <p>Enter your access code to continue.</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="gatePw" type="password" placeholder="Access code" aria-label="Access code" autofocus>
+      <button type="submit">Unlock</button>
+      <div class="err" id="gateErr"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CODE = 'IamKoder';
+  var KEY = 'pyforge.gate.v1';
+  var gate = document.getElementById('gate');
+  function launch() {
+    gate.remove();
+    var s = document.createElement('script');
+    s.type = 'module'; s.src = 'app.js';
+    document.body.appendChild(s);
+  }
+  if (localStorage.getItem(KEY) === CODE) { launch(); return; }
+  document.getElementById('gateForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('gatePw').value;
+    if (v === CODE) { try { localStorage.setItem(KEY, CODE); } catch (e) {} launch(); }
+    else { document.getElementById('gateErr').textContent = 'Wrong code. Try again.'; }
+  });
+})();
+</script>
+</body>
+</html>
